@@ -1,11 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+
+const SPLASH_SEEN_KEY = "10secondkey-splash-seen";
 
 export function HomeLoad({ children }: { children: React.ReactNode }) {
   const [started, setStarted] = useState(false);
   const [phase, setPhase] = useState<"splash" | "reveal" | "ready">("splash");
   const audioPlayed = useRef(false);
+
+  // Skip splash if user has already seen it this session
+  useLayoutEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem(SPLASH_SEEN_KEY)) {
+      setPhase("ready");
+    }
+  }, []);
 
   const handleStart = () => {
     if (started) return;
@@ -30,6 +39,7 @@ export function HomeLoad({ children }: { children: React.ReactNode }) {
 
     const revealTimer = setTimeout(() => {
       setPhase("ready");
+      sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
     }, splashDuration + crossfadeDuration);
 
     return () => {

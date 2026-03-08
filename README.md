@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 10SecondKey — Shop Key Dispatch MVP
 
-## Getting Started
+A lightweight internal web app for shop key dispatch. Technicians request keys digitally; porters manage requests from a mounted iPad.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Technician** — Request keys (mobile-friendly)
+- **Porter Board** — Full-screen dispatch board (iPad)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- **Technician Flow**: Enter vehicle (RO# or VIN), select/type name, tap Request Key. See status (Requested → In Transit → Delivered). Tap Return Key when done.
+- **Porter Flow**: Three columns — Requested, In Transit, Checked Out. Tap card → tap action button to advance status. Cancel from Requested/In Transit if key never gets delivered.
+- **Key Log**: Paper-style history of returned and cancelled requests.
+- **Real-time**: Polling every 3 seconds; no manual refresh.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 14 (App Router)
+- Tailwind CSS
+- SQLite (local `key_dispatch.db`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API
 
-## Deploy on Vercel
+- `POST /api/requests` — Create request `{ vehicle_label, mechanic_name }`
+- `GET /api/requests?status=active` — List active requests
+- `GET /api/requests?status=history` — List returned + cancelled (for Key Log)
+- `PATCH /api/requests/:id` — Update status `{ status }` (requested, in_transit, checked_out, returned, cancelled)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Railway
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push to GitHub and connect the repo to [Railway](https://railway.app).
+2. Railway auto-detects Next.js — no extra config needed.
+3. **Persist data**: Add a Volume in the Railway dashboard:
+   - Mount path: `/data`
+   - In Variables, set: `DATABASE_PATH=/data/key_dispatch.db`
+4. Generate a URL in Settings → Domains.
+
+**Note:** Without a volume, SQLite data resets on every deploy. For a quick pilot test that’s fine; for ongoing use, add the volume.

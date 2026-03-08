@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/* Rusnak + Porsche inspired — black, silver, guards red */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --porsche-black: #0a0a0a;
+  --porsche-charcoal: #141414;
+  --porsche-slate: #1a1a1a;
+  --porsche-silver: #a3a3a3;
+  --porsche-red: #E31E24;
+  --porsche-red-hover: #c4181e;
+  --porsche-gold: #C69632;
+  --porsche-gold-muted: #b8862b;
+  --white: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-porsche-black: var(--porsche-black);
+  --color-porsche-charcoal: var(--porsche-charcoal);
+  --color-porsche-slate: var(--porsche-slate);
+  --color-porsche-silver: var(--porsche-silver);
+  --color-porsche-red: var(--porsche-red);
+  --color-porsche-red-hover: var(--porsche-red-hover);
+  --color-porsche-gold: var(--porsche-gold);
+  --color-porsche-gold-muted: var(--porsche-gold-muted);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--porsche-charcoal);
+  color: var(--white);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes porsche-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes porsche-line-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes porsche-rev-pulse {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.9; transform: scaleX(1.02); }
+}
+
+@keyframes porsche-dash-light {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes porsche-gauge-sweep {
+  from {
+    stroke-dashoffset: 500;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes porsche-shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-porsche-in {
+  animation: porsche-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
